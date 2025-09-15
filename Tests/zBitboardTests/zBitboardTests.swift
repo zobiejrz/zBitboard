@@ -124,3 +124,114 @@ import Testing
     
 }
 
+@Test func testDirectionalFuncs() async throws {
+    
+    // all 9 directions
+    let boardA = Bitboard.squareMask(Square.e4)
+    
+    #expect(Square(rawValue: boardA.neShift().popLSB()!.0) == Square.f5, "NE square is f5")
+    #expect(Square(rawValue: boardA.nShift().popLSB()!.0) == Square.e5, "N square is e5",)
+    #expect(Square(rawValue: boardA.nwShift().popLSB()!.0) == Square.d5, "NW square is d5",)
+    #expect(Square(rawValue: boardA.eShift().popLSB()!.0) == Square.f4, "E square is f4",)
+    #expect(Square(rawValue: boardA.wShift().popLSB()!.0) == Square.d4, "W square is d4",)
+    #expect(Square(rawValue: boardA.seShift().popLSB()!.0) == Square.f3, "SE square is f3",)
+    #expect(Square(rawValue: boardA.sShift().popLSB()!.0) == Square.e3, "S square is e3",)
+    #expect(Square(rawValue: boardA.swShift().popLSB()!.0) == Square.d3, "SW square is d3",)
+    
+    // right 5 directions
+    let boardB = Bitboard.squareMask(Square.a4)
+    
+    #expect(Square(rawValue: boardB.neShift().popLSB()!.0) == Square.b5, "NE square is b5")
+    #expect(Square(rawValue: boardB.nShift().popLSB()!.0) == Square.a5, "N square is a5")
+    #expect(Square(rawValue: boardB.eShift().popLSB()!.0) == Square.b4, "E square is b4")
+    #expect(Square(rawValue: boardB.seShift().popLSB()!.0) == Square.b3, "SE square is b3")
+    #expect(Square(rawValue: boardB.sShift().popLSB()!.0) == Square.a3, "S square is a3")
+    #expect(boardB.swShift().popLSB() == nil, "SW square is nil")
+    #expect(boardB.nwShift().popLSB() == nil, "NW square is nil")
+    #expect(boardB.wShift().popLSB() == nil, "W square is nil")
+
+    // left 5 directions
+    let boardC = Bitboard.squareMask(Square.h4)
+    
+    #expect(Square(rawValue: boardC.nwShift().popLSB()!.0) == Square.g5, "NW square is g5")
+    #expect(Square(rawValue: boardC.nShift().popLSB()!.0) == Square.h5, "N square is h5")
+    #expect(Square(rawValue: boardC.wShift().popLSB()!.0) == Square.g4, "W square is g4")
+    #expect(Square(rawValue: boardC.swShift().popLSB()!.0) == Square.g3, "SW square is g3")
+    #expect(Square(rawValue: boardC.sShift().popLSB()!.0) == Square.h3, "S square is h3")
+    #expect(boardC.neShift().popLSB() == nil, "NE square is nil")
+    #expect(boardC.eShift().popLSB() == nil, "E square is nil")
+    #expect(boardC.seShift().popLSB() == nil, "SE square is nil")
+    
+    // bottom 5 directions
+    let boardD = Bitboard.squareMask(Square.e8)
+    
+    #expect(Square(rawValue: boardD.wShift().popLSB()!.0) == Square.d8, "W square is d8")
+    #expect(Square(rawValue: boardD.swShift().popLSB()!.0) == Square.d7, "SW square is d7")
+    #expect(Square(rawValue: boardD.sShift().popLSB()!.0) == Square.e7, "S square is e7")
+    #expect(Square(rawValue: boardD.seShift().popLSB()!.0) == Square.f7, "SE square is f7")
+    #expect(Square(rawValue: boardD.eShift().popLSB()!.0) == Square.f8, "E square is f8")
+    #expect(boardD.nwShift().popLSB() == nil, "NW square is nil")
+    #expect(boardD.neShift().popLSB() == nil, "NE square is nil")
+    #expect(boardD.nShift().popLSB() == nil, "N square is nil")
+    
+    // top 5 directions
+    let boardE = Bitboard.squareMask(Square.e1)
+    
+    #expect(Square(rawValue: boardE.wShift().popLSB()!.0) == Square.d1, "W square is d1")
+    #expect(Square(rawValue: boardE.nwShift().popLSB()!.0) == Square.d2, "NW square is d2")
+    #expect(Square(rawValue: boardE.nShift().popLSB()!.0) == Square.e2, "N square is e2")
+    #expect(Square(rawValue: boardE.neShift().popLSB()!.0) == Square.f2, "NE square is f2")
+    #expect(Square(rawValue: boardE.eShift().popLSB()!.0) == Square.f1, "E square is f1")
+    #expect(boardE.seShift().popLSB() == nil, "SE square is nil")
+    #expect(boardE.swShift().popLSB() == nil, "SW square is nil")
+    #expect(boardE.sShift().popLSB() == nil, "S square is nil")
+    
+    // a8 corner
+    let boardF = Bitboard.squareMask(Square.a8)
+    
+    #expect(Square(rawValue: boardF.sShift().popLSB()!.0) == Square.a7, "S square is a7")
+    #expect(Square(rawValue: boardF.seShift().popLSB()!.0) == Square.b7, "SE square is b7")
+    #expect(Square(rawValue: boardF.eShift().popLSB()!.0) == Square.b8, "E square is b8")
+    #expect(boardF.nShift().popLSB() == nil, "N square is nil")
+    #expect(boardF.wShift().popLSB() == nil, "W square is nil")
+    #expect(boardF.swShift().popLSB() == nil, "SW square is nil")
+    #expect(boardF.nwShift().popLSB() == nil, "NW square is nil")
+    #expect(boardF.neShift().popLSB() == nil, "NE square is nil")
+    
+    // h8 corner
+    let boardG = Bitboard.squareMask(Square.h8)
+    
+    #expect(Square(rawValue: boardG.sShift().popLSB()!.0) == Square.h7, "S square is h7")
+    #expect(Square(rawValue: boardG.swShift().popLSB()!.0) == Square.g7, "SW square is g7")
+    #expect(Square(rawValue: boardG.wShift().popLSB()!.0) == Square.g8, "W square is g8")
+    #expect(boardG.nShift().popLSB() == nil, "N square is nil")
+    #expect(boardG.eShift().popLSB() == nil, "E square is nil")
+    #expect(boardG.seShift().popLSB() == nil, "SE square is nil")
+    #expect(boardG.nwShift().popLSB() == nil, "NW square is nil")
+    #expect(boardG.neShift().popLSB() == nil, "NE square is nil")
+    
+    // a1 corner
+    let boardH = Bitboard.squareMask(Square.a1)
+    
+    #expect(Square(rawValue: boardH.nShift().popLSB()!.0) == Square.a2, "N square is a2")
+    #expect(Square(rawValue: boardH.neShift().popLSB()!.0) == Square.b2, "NE square is b2")
+    #expect(Square(rawValue: boardH.eShift().popLSB()!.0) == Square.b1, "E square is b1")
+    #expect(boardH.sShift().popLSB() == nil, "S square is nil")
+    #expect(boardH.wShift().popLSB() == nil, "W square is nil")
+    #expect(boardH.swShift().popLSB() == nil, "SW square is nil")
+    #expect(boardH.nwShift().popLSB() == nil, "NW square is nil")
+    #expect(boardH.seShift().popLSB() == nil, "SE square is nil")
+    
+    // h1 corner
+    let boardI = Bitboard.squareMask(Square.h1)
+    
+    #expect(Square(rawValue: boardI.nShift().popLSB()!.0) == Square.h2, "N square is h2")
+    #expect(Square(rawValue: boardI.nwShift().popLSB()!.0) == Square.g2, "NW square is g2")
+    #expect(Square(rawValue: boardI.wShift().popLSB()!.0) == Square.g1, "W square is g1")
+    #expect(boardI.sShift().popLSB() == nil, "N square is nil")
+    #expect(boardI.eShift().popLSB() == nil, "E square is nil")
+    #expect(boardI.seShift().popLSB() == nil, "SE square is nil")
+    #expect(boardI.swShift().popLSB() == nil, "NW square is nil")
+    #expect(boardI.neShift().popLSB() == nil, "NE square is nil")
+}
+

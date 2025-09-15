@@ -42,6 +42,40 @@ public extension Bitboard {
         return (self & Bitboard.squareMask(square)) != 0
     }
     
+    // MARK: - Directional shifts
+    
+    func nShift() -> Bitboard {
+        return (self & ~Bitboard.rank8) << 8
+    }
+    
+    func nwShift() -> Bitboard {
+        return (self & ~Bitboard.rank8 & ~Bitboard.fileA) << 7
+    }
+    
+    func neShift() -> Bitboard {
+        return (self & ~Bitboard.rank8 & ~Bitboard.fileH) << 9
+    }
+    
+    func eShift() -> Bitboard {
+        return (self & ~Bitboard.fileH) << 1
+    }
+    
+    func wShift() -> Bitboard {
+        return (self & ~Bitboard.fileA) >> 1
+    }
+    
+    func sShift() -> Bitboard {
+        return (self & ~Bitboard.rank1) >> 8
+    }
+    
+    func swShift() -> Bitboard {
+        return (self & ~Bitboard.rank1 & ~Bitboard.fileA) >> 9
+    }
+    
+    func seShift() -> Bitboard {
+        return (self & ~Bitboard.rank1 & ~Bitboard.fileH) >> 7
+    }
+    
     // MARK: - Print function
     
     func boardString(borders: Bool = true) -> String {
