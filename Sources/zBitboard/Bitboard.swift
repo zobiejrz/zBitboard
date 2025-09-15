@@ -11,22 +11,22 @@ public typealias Bitboard = UInt64
 
 public extension Bitboard {
     // MARK: - Utility masks
-    public static let full: Bitboard  = 0xFFFFFFFFFFFFFFFF
-    public static let empty: Bitboard = 0x0
+    static let full: Bitboard  = 0xFFFFFFFFFFFFFFFF
+    static let empty: Bitboard = 0x0
     
-    public static let fileA: Bitboard = 0x0101010101010101
-    public static let fileH: Bitboard = 0x8080808080808080
-    public static let rank2: Bitboard = 0x000000000000FF00
-    public static let rank7: Bitboard = 0x00FF000000000000
-    public static let rank8: Bitboard = 0xFF00000000000000
-    public static let rank1: Bitboard = 0x00000000000000FF
+    static let fileA: Bitboard = 0x0101010101010101
+    static let fileH: Bitboard = 0x8080808080808080
+    static let rank2: Bitboard = 0x000000000000FF00
+    static let rank7: Bitboard = 0x00FF000000000000
+    static let rank8: Bitboard = 0xFF00000000000000
+    static let rank1: Bitboard = 0x00000000000000FF
     
-    public static let dark: Bitboard  = 0xAA55AA55AA55AA55
-    public static let light: Bitboard = ~dark
+    static let dark: Bitboard  = 0xAA55AA55AA55AA55
+    static let light: Bitboard = ~dark
     
     // MARK: - Helper functions
     
-    public func popLSB() -> (index: Int, newBitboard: Bitboard)? {
+    func popLSB() -> (index: Int, newBitboard: Bitboard)? {
         guard self != 0 else { return nil }
         let lsb = self & (~self + 1)
         let index = self.trailingZeroBitCount
@@ -34,17 +34,17 @@ public extension Bitboard {
         return (index, newBoard)
     }
     
-    public static func squareMask(_ square: Square) -> Bitboard {
+    static func squareMask(_ square: Square) -> Bitboard {
         return 1 << square.rawValue
     }
     
-    public func hasPiece(on square: Square) -> Bool {
+    func hasPiece(on square: Square) -> Bool {
         return (self & Bitboard.squareMask(square)) != 0
     }
     
     // MARK: - Print function
     
-    public func boardString(borders: Bool = true) -> String {
+    func boardString(borders: Bool = true) -> String {
         
         // 8 . . . . . . . .
         // 7 . . . . . . . .
