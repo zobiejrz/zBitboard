@@ -5,7 +5,7 @@
 //  Created by Ben Zobrist on 9/15/25.
 //
 
-enum Square: Int, CaseIterable {
+public enum Square: Int, CaseIterable {
     case a1 = 0, b1, c1, d1, e1, f1, g1, h1,
          a2, b2, c2, d2, e2, f2, g2, h2,
          a3, b3, c3, d3, e3, f3, g3, h3,
@@ -16,10 +16,10 @@ enum Square: Int, CaseIterable {
          a8, b8, c8, d8, e8, f8, g8, h8
 }
 
-enum Rank: Int, CaseIterable {
+public enum Rank: Int, CaseIterable {
     case a=0, b, c, d, e, f, g, h
 }
 
-enum File: Int, CaseIterable {
+public enum File: Int, CaseIterable {
     case one=0, two, three, four, five, six, seven, eight
 }
