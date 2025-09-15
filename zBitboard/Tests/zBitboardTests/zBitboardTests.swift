@@ -115,3 +115,12 @@ import Testing
         board = resultBoard
     }
 }
+
+@Test func testBoardStrings() async throws {
+    
+    
+    #expect((Bitboard.dark | Bitboard.light).boardString() == Bitboard.full.boardString(), "Board strings should match")
+    #expect((Bitboard.dark & Bitboard.light).boardString() == Bitboard.empty.boardString(), "Board strings should match")
+    
+}
+
