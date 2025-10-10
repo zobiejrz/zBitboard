@@ -15,7 +15,7 @@ public enum Square: Int, CaseIterable {
          a7, b7, c7, d7, e7, f7, g7, h7,
          a8, b8, c8, d8, e8, f8, g8, h8
     
-    static func stringToSquare(_ square: String) -> Square? {
+    public static func stringToSquare(_ square: String) -> Square? {
         guard square.count == 2,
               let fileChar = square.first,
               let rankChar = square.last,
