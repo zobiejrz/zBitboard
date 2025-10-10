@@ -235,3 +235,44 @@ import Testing
     #expect(boardI.neShift().popLSB() == nil, "NE square is nil")
 }
 
+@Test func testStringToSquare() async throws {
+    #expect(Square.stringToSquare("e4") == Square.e4, "These squares should match")
+    #expect(Square.stringToSquare("a1") == Square.a1, "These squares should match")
+    #expect(Square.stringToSquare("h8") == Square.h8, "These squares should match")
+    #expect(Square.stringToSquare("d5") == Square.d5, "These squares should match")
+}
+
+@Test func testInvalidStringToSquare() async throws {
+    #expect(Square.stringToSquare("123") == nil, "These squares should match")
+    #expect(Square.stringToSquare("ab") == nil, "These squares should match")
+    #expect(Square.stringToSquare("i3") == nil, "These squares should match")
+    #expect(Square.stringToSquare("a0") == nil, "These squares should match")
+}
+
+@Test func testRankAndFile() async throws {
+    #expect(Bitboard.rank(1) == Bitboard.rank1, "These should match")
+    #expect(Bitboard.rank(2) == Bitboard.rank2, "These should match")
+    #expect(Bitboard.rank(7) == Bitboard.rank7, "These should match")
+    #expect(Bitboard.rank(8) == Bitboard.rank8, "These should match")
+    
+    #expect(Bitboard.file(1) == Bitboard.fileA, "These should match")
+    #expect(Bitboard.file(8) == Bitboard.fileH, "These should match")
+}
+
+@Test func testInvalidRankAndFile() async throws {
+    await #expect(processExitsWith: .failure) {
+        let _ = Bitboard.file(0)
+    }
+    
+    await #expect(processExitsWith: .failure) {
+        let _ = Bitboard.file(9)
+    }
+    
+    await #expect(processExitsWith: .failure) {
+        let _ = Bitboard.rank(0)
+    }
+    
+    await #expect(processExitsWith: .failure) {
+        let _ = Bitboard.rank(9)
+    }
+}
