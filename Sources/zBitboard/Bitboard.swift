@@ -24,6 +24,18 @@ public extension Bitboard {
     static let dark: Bitboard  = 0xAA55AA55AA55AA55
     static let light: Bitboard = ~dark
     
+    static func rank(_ rank: Int) -> Bitboard? {
+        precondition((1...8).contains(rank), "Rank must be between 1 and 8")
+        let mask: Bitboard = 0xFF
+        return mask << ((rank - 1) * 8)
+    }
+    
+    static func file(_ file: Int) -> Bitboard? {
+        precondition((1...8).contains(file), "Rank must be between 1 and 8")
+        let mask: Bitboard = 0x0101010101010101
+        return mask << (file - 1)
+    }
+    
     // MARK: - Helper functions
     
     func popLSB() -> (index: Int, newBitboard: Bitboard)? {
